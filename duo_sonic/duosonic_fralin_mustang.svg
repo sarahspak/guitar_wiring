@@ -1,0 +1,121 @@
+<svg id="svg-new" xmlns="http://www.w3.org/2000/svg" viewBox="60 78 1290 960" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Duo-Sonic with Fralin Mustang pickups wiring diagram">
+  <g class="base">
+    <rect x="520" y="100" width="300" height="920" rx="150" fill="#efece5" stroke="#333" stroke-width="2"/>
+    <text x="240" y="102" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">NECK PICKUP</text>
+    <rect x="75" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+    <rect x="385" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+    <circle cx="85" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <circle cx="395" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <rect x="95" y="110" width="290" height="105" rx="8" fill="#e8e5de" stroke="#333" stroke-width="2"/>
+    <rect x="115" y="122" width="250" height="80" rx="14" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <g fill="#8f8b82"><circle cx="140" cy="162" r="7"/><circle cx="180" cy="162" r="7"/><circle cx="220" cy="162" r="7"/><circle cx="260" cy="162" r="7"/><circle cx="300" cy="162" r="7"/><circle cx="340" cy="162" r="7"/></g>
+    <text x="240" y="240" font-size="10.5" fill="#555" text-anchor="middle">Lindy Fralin Mustang single-coil · cloth leads, flat alnico poles</text>
+    <text x="1135" y="90" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">BRIDGE PICKUP</text>
+    <rect x="990" y="100" width="290" height="105" rx="12" fill="#efece5" stroke="#333" stroke-width="2"/>
+    <rect x="1010" y="115" width="250" height="75" rx="14" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <g fill="#8f8b82"><circle cx="1035" cy="152" r="7"/><circle cx="1075" cy="152" r="7"/><circle cx="1115" cy="152" r="7"/><circle cx="1155" cy="152" r="7"/><circle cx="1195" cy="152" r="7"/><circle cx="1235" cy="152" r="7"/></g>
+    <circle cx="1003" cy="112" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <circle cx="1267" cy="112" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <text x="1135" y="230" font-size="10.5" fill="#555" text-anchor="middle">Lindy Fralin Mustang (bridge) · ~10% hotter wind, same footprint</text>
+    <rect x="610" y="150" width="130" height="170" rx="10" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+    <line x1="675" y1="150" x2="675" y2="112" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="675" cy="106" rx="9" ry="12" fill="#b8b4aa" stroke="#333" stroke-width="1.5"/>
+    <text x="675" y="336" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">3-WAY TOGGLE</text>
+    <circle cx="596" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="596" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+    <text x="615" y="184" font-size="10.5" fill="#333">OUT (to vol)</text>
+    <text x="615" y="284" font-size="10.5" fill="#333">NECK</text>
+    <text x="766" y="184" font-size="10.5" fill="#333">BRIDGE</text>
+    <circle cx="675" cy="470" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+    <text x="675" y="462" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">VOLUME</text>
+    <text x="675" y="481" font-size="11" fill="#555" text-anchor="middle">master</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><rect x="617" y="542" width="16" height="26" rx="3"/><rect x="667" y="542" width="16" height="26" rx="3"/><rect x="717" y="542" width="16" height="26" rx="3"/></g>
+    <circle cx="625" cy="558" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="675" cy="558" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="725" cy="558" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="608" y="580" font-size="9.5" fill="#555" text-anchor="end">in</text>
+    <text x="700" y="585" font-size="9.5" fill="#555">out</text>
+    <text x="744" y="572" font-size="9.5" fill="#555">gnd</text>
+    <circle cx="675" cy="810" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+    <text x="675" y="797" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">TONE</text>
+    <text x="675" y="816" font-size="11" fill="#555" text-anchor="middle">master</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><rect x="617" y="885" width="16" height="26" rx="3"/><rect x="667" y="885" width="16" height="26" rx="3"/><rect x="717" y="885" width="16" height="26" rx="3"/></g>
+    <circle cx="625" cy="900" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="675" cy="900" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="725" cy="900" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="606" y="920" font-size="9.5" fill="#555" text-anchor="end">in</text>
+    <text x="660" y="937" font-size="9.5" fill="#555" text-anchor="end">wiper</text>
+    <circle cx="240" cy="880" r="40" fill="#dcd8cf" stroke="#333" stroke-width="2"/>
+    <circle cx="240" cy="880" r="16" fill="#f7f5f0" stroke="#333" stroke-width="1.5"/>
+    <rect x="270" y="852" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <rect x="270" y="908" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="284" cy="862" r="3.5" fill="#f7f5f0" stroke="#333"/><circle cx="284" cy="918" r="3.5" fill="#f7f5f0" stroke="#333"/>
+    <text x="240" y="948" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">OUTPUT JACK</text>
+    <text x="296" y="848" font-size="9" fill="#555">tip</text>
+    <text x="298" y="938" font-size="9" fill="#555">sleeve</text>
+    <rect x="868" y="542" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="892" cy="548" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="892" cy="548" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="910" y="580" font-size="10" fill="#555" text-anchor="middle">ring lug screwed to body</text>
+    <text x="910" y="594" font-size="10" fill="#555" text-anchor="middle">(cavity-shielding ground)</text>
+    <g fill="#444"><circle cx="625" cy="558" r="4.5"/><circle cx="675" cy="558" r="4.5"/><circle cx="725" cy="558" r="4.5"/><circle cx="625" cy="900" r="4.5"/><circle cx="675" cy="900" r="4.5"/><circle cx="596" cy="180" r="4.5"/><circle cx="596" cy="280" r="4.5"/><circle cx="754" cy="180" r="4.5"/><circle cx="284" cy="862" r="4.5"/><circle cx="284" cy="918" r="4.5"/></g>
+  </g>
+
+  <g data-w="misc">
+    <g stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M731,515 L852,515 Q860,515 860,523 L860,542 Q860,548 866,548"/>
+      <path d="M692,540 L692,740"/>
+      <path d="M725,545 Q727,532 726,523"/>
+      <path d="M292,918 L387,918 Q395,918 395,910 L395,508 Q395,500 403,500 L421,500 A9 9 0 0 1 439,500 L601,500"/>
+      <path d="M747,470 L1077,470 Q1085,470 1085,462 L1085,258"/>
+    </g>
+    <circle cx="1085" cy="252" r="6" fill="none" stroke="#1c1c1c" stroke-width="2.5"/>
+    <text x="1102" y="365" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 1102 365)">string ground — to bridge plate</text>
+    <g fill="none" stroke-linecap="round">
+      <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <text x="566" y="720" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 566 720)">volume in → tone in</text>
+    <g fill="#444"><circle cx="609" cy="500" r="6"/><circle cx="731" cy="515" r="6"/><circle cx="692" cy="540" r="6"/><circle cx="726" cy="521" r="6"/><circle cx="692" cy="740" r="6"/><circle cx="747" cy="470" r="6"/></g>
+  </g>
+  <g data-w="sig">
+    <g fill="none" stroke-linecap="round">
+      <path d="M592,183 L564,183 Q556,183 556,191 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M592,183 L564,183 Q556,183 556,191 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#ffffff" stroke-width="4"/>
+      <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <text x="350" y="602" font-size="10" fill="#555" font-style="italic" text-anchor="middle">to output jack</text>
+    <text x="545" y="352" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 545 352)">toggle OUT → volume</text>
+  </g>
+
+  <g data-w="n-neck-hot">
+    <path d="M372,206 Q430,224 430,260 L430,334 Q430,344 440,344 L536,344 Q544,344 544,336 L544,288 Q544,280 552,280 L588,280" stroke="#8a8a8a" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <path d="M372,206 Q430,224 430,260 L430,334 Q430,344 440,344 L536,344 Q544,344 544,336 L544,288 Q544,280 552,280 L588,280" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="480" y="332" font-size="10" fill="#555" font-style="italic" text-anchor="middle">neck hot (white)</text>
+  </g>
+
+  <g data-w="n-neck-gnd">
+    <path d="M366,214 Q420,234 420,268 L420,480 Q420,488 428,488 L597,488" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="605" cy="488" r="6" fill="#444"/>
+    <text x="408" y="392" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 408 392)">neck ground (black)</text>
+  </g>
+
+  <g data-w="n-bridge-hot">
+    <path d="M1008,205 Q1005,212 1005,220 L1005,318 Q1005,326 997,326 L798,326 Q790,326 790,318 L790,190 Q790,182 782,182 L762,181" stroke="#8a8a8a" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <path d="M1008,205 Q1005,212 1005,220 L1005,318 Q1005,326 997,326 L798,326 Q790,326 790,318 L790,190 Q790,182 782,182 L762,181" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="890" y="316" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bridge hot (white)</text>
+  </g>
+
+  <g data-w="n-bridge-gnd">
+    <path d="M1024,208 Q1028,214 1028,222 L1028,425 Q1028,433 1020,433 L747,436" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="739" cy="437" r="6" fill="#444"/>
+    <text x="890" y="422" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bridge ground (black)</text>
+  </g>
+
+  <g data-w="n-cap">
+    <path d="M675,908 Q676,936 702,946" stroke="#444" stroke-width="2.5" fill="none"/>
+    <path d="M726,946 Q742,936 742,918 L738,880 Q737,864 732,858" stroke="#444" stroke-width="2.5" fill="none"/>
+    <rect x="690" y="946" width="48" height="28" rx="13" fill="#e8823d" stroke="#8a4a12" stroke-width="1.5"/>
+    <text x="714" y="964" font-size="8.5" fill="#7a3c0e" text-anchor="middle" font-weight="bold">715P</text>
+    <circle cx="730" cy="857" r="6" fill="#444"/>
+    <text x="714" y="994" font-size="10" fill="#7a4210" text-anchor="middle" font-weight="bold">.022µF · 200V</text>
+    <text x="714" y="1010" font-size="10" fill="#555" text-anchor="middle" font-style="italic">Orange Drop 715P — optional, same value &amp; joints</text>
+  </g>
+</svg>
