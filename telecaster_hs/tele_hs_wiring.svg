@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1120" width="1500" height="1120" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="1500" height="1120" fill="#f7f5f0"/>
+
+  <!-- Title -->
+  <text x="60" y="44" font-size="25" font-weight="bold" fill="#1c1c1c">Fender American Performer Telecaster Hum (HS) — Wiring Diagram</text>
+  <text x="60" y="70" font-size="13.5" fill="#666">As factory-wired · verified against Fender Service Manual PR5237 Rev. A (model 011512XXXX) · viewed from the BACK of the control plate</text>
+
+  <!-- Control plate -->
+  <rect x="520" y="100" width="300" height="920" rx="150" fill="#efece5" stroke="#333" stroke-width="2"/>
+
+  <!-- ================= NECK PICKUP ================= -->
+  <text x="240" y="102" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">NECK PICKUP</text>
+  <rect x="75" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+  <rect x="385" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+  <circle cx="85" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+  <circle cx="395" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+  <rect x="95" y="110" width="290" height="105" rx="8" fill="#e8e5de" stroke="#333" stroke-width="2"/>
+  <rect x="110" y="120" width="125" height="85" rx="20" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+  <rect x="245" y="120" width="125" height="85" rx="20" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+  <g fill="#8f8b82">
+    <circle cx="132" cy="162" r="7"/><circle cx="160" cy="162" r="7"/><circle cx="188" cy="162" r="7"/><circle cx="216" cy="162" r="7"/>
+  </g>
+  <text x="240" y="240" font-size="10.5" fill="#555" text-anchor="middle">DoubleTap™ humbucker · 4-conductor + bare shield</text>
+
+  <!-- ================= BRIDGE PICKUP ================= -->
+  <text x="1135" y="90" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">BRIDGE PICKUP</text>
+  <rect x="990" y="100" width="290" height="105" rx="12" fill="#efece5" stroke="#333" stroke-width="2"/>
+  <rect x="1015" y="115" width="240" height="70" rx="30" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+  <g fill="#8f8b82">
+    <circle cx="1055" cy="150" r="7"/><circle cx="1087" cy="150" r="7"/><circle cx="1119" cy="150" r="7"/>
+    <circle cx="1151" cy="150" r="7"/><circle cx="1183" cy="150" r="7"/><circle cx="1215" cy="150" r="7"/>
+  </g>
+  <circle cx="1003" cy="112" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+  <circle cx="1267" cy="112" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+  <text x="1135" y="230" font-size="10.5" fill="#555" text-anchor="middle">Yosemite™ single-coil (on Tele bridge plate)</text>
+
+  <!-- ================= 3-WAY SWITCH ================= -->
+  <rect x="610" y="150" width="130" height="170" rx="10" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+  <line x1="675" y1="150" x2="675" y2="112" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="675" cy="106" rx="9" ry="12" fill="#b8b4aa" stroke="#333" stroke-width="1.5"/>
+  <text x="675" y="336" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">3-WAY SWITCH</text>
+  <!-- switch lugs -->
+  <circle cx="596" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="596" cy="213" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="213" r="3" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="596" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+  <text x="615" y="184" font-size="10.5" fill="#333">OUT (to vol)</text>
+  <text x="766" y="168" font-size="10.5" fill="#333">BRIDGE</text>
+  <text x="615" y="284" font-size="10.5" fill="#333">NECK</text>
+  <circle cx="596" cy="247" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="247" r="3" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="754" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="754" cy="213" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="213" r="3" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="754" cy="247" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="247" r="3" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="754" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+  <text x="754" y="304" font-size="9.5" fill="#777" text-anchor="middle">output rail</text>
+  <path d="M590,186 C577,193 577,207 590,213" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M590,186 C577,193 577,207 590,213" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M760,253 C773,260 773,274 760,281" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  <path d="M760,253 C773,260 773,274 760,281" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M604,216 L746,244" stroke="#d8b93c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g fill="#444"><circle cx="754" cy="247" r="4.5"/><circle cx="754" cy="280" r="4.5"/><circle cx="754" cy="180" r="4.5"/></g>
+
+  <!-- ================= VOLUME POT ================= -->
+  <circle cx="675" cy="470" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+  <text x="675" y="462" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">VOLUME</text>
+  <text x="675" y="481" font-size="11" fill="#555" text-anchor="middle">500K audio</text>
+  <!-- volume lugs: IN / OUT(wiper) / GND -->
+  <g fill="#c9c5bb" stroke="#333" stroke-width="1.5">
+    <rect x="617" y="542" width="16" height="26" rx="3"/>
+    <rect x="667" y="542" width="16" height="26" rx="3"/>
+    <rect x="717" y="542" width="16" height="26" rx="3"/>
+  </g>
+  <circle cx="625" cy="558" r="4" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="675" cy="558" r="4" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="725" cy="558" r="4" fill="#f7f5f0" stroke="#333"/>
+  <text x="608" y="580" font-size="9.5" fill="#555" text-anchor="end">in</text>
+  <text x="700" y="585" font-size="9.5" fill="#555">out</text>
+  <text x="744" y="572" font-size="9.5" fill="#555">gnd</text>
+
+  <!-- ================= TONE POT (push-pull) ================= -->
+  <circle cx="675" cy="810" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+  <text x="675" y="797" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">TONE</text>
+  <text x="675" y="816" font-size="11" fill="#555" text-anchor="middle">250K audio</text>
+  <text x="675" y="832" font-size="11" fill="#555" text-anchor="middle">push-pull</text>
+  <g fill="#c9c5bb" stroke="#333" stroke-width="1.5">
+    <rect x="617" y="885" width="16" height="26" rx="3"/>
+    <rect x="667" y="885" width="16" height="26" rx="3"/>
+    <rect x="717" y="885" width="16" height="26" rx="3"/>
+  </g>
+  <circle cx="625" cy="900" r="4" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="675" cy="900" r="4" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="725" cy="900" r="4" fill="#f7f5f0" stroke="#333"/>
+  <text x="606" y="920" font-size="9.5" fill="#555" text-anchor="end">in</text>
+  <text x="702" y="937" font-size="9.5" fill="#555">wiper</text>
+
+  <!-- ================= DPDT SWITCH (on back of tone pot) ================= -->
+  <rect x="855" y="735" width="115" height="113" rx="8" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+  <text x="912" y="752" font-size="10" font-weight="bold" fill="#333" text-anchor="middle">DPDT</text>
+  <text x="912" y="770" font-size="9" fill="#777" text-anchor="middle">DN</text>
+  <text x="912" y="806" font-size="9" fill="#777" text-anchor="middle">COM</text>
+  <text x="912" y="841" font-size="9" fill="#777" text-anchor="middle">UP</text>
+  <!-- DPDT lugs: left col x=853, right col x=972; rows 762/800/838 -->
+  <g fill="#c9c5bb" stroke="#333" stroke-width="1.5">
+    <circle cx="853" cy="762" r="8"/><circle cx="853" cy="800" r="8"/><circle cx="853" cy="838" r="8"/>
+    <circle cx="972" cy="762" r="8"/><circle cx="972" cy="800" r="8"/><circle cx="972" cy="838" r="8"/>
+  </g>
+  <g fill="#f7f5f0" stroke="#333">
+    <circle cx="853" cy="762" r="3"/><circle cx="853" cy="800" r="3"/><circle cx="853" cy="838" r="3"/>
+    <circle cx="972" cy="762" r="3"/><circle cx="972" cy="800" r="3"/><circle cx="972" cy="838" r="3"/>
+  </g>
+  <text x="983" y="752" font-size="9" fill="#999">n/c</text>
+
+  <!-- ================= OUTPUT JACK ================= -->
+  <circle cx="240" cy="880" r="40" fill="#dcd8cf" stroke="#333" stroke-width="2"/>
+  <circle cx="240" cy="880" r="16" fill="#f7f5f0" stroke="#333" stroke-width="1.5"/>
+  <rect x="270" y="852" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+  <rect x="270" y="908" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+  <circle cx="284" cy="862" r="3.5" fill="#f7f5f0" stroke="#333"/>
+  <circle cx="284" cy="918" r="3.5" fill="#f7f5f0" stroke="#333"/>
+  <text x="240" y="948" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">OUTPUT JACK</text>
+  <text x="296" y="848" font-size="9" fill="#555">tip</text>
+  <text x="298" y="938" font-size="9" fill="#555">sleeve</text>
+
+  <!-- ================= BODY GROUND LUGS ================= -->
+  <rect x="868" y="542" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+  <circle cx="892" cy="548" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+  <circle cx="892" cy="548" r="4" fill="#f7f5f0" stroke="#333"/>
+  <rect x="868" y="590" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+  <circle cx="892" cy="596" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+  <circle cx="892" cy="596" r="4" fill="#f7f5f0" stroke="#333"/>
+  <line x1="892" y1="558" x2="892" y2="586" stroke="#1c1c1c" stroke-width="4"/>
+  <text x="910" y="628" font-size="10" fill="#555" text-anchor="middle">2× ring lugs screwed to body</text>
+  <text x="910" y="642" font-size="10" fill="#555" text-anchor="middle">(cavity-shielding ground)</text>
+
+  <!-- ================= GREASEBUCKET COMPONENTS ================= -->
+  <!-- component leads -->
+  <g stroke="#444" stroke-width="2.5" fill="none">
+    <path d="M625,908 L625,920 Q625,930 632,936 L640,941"/>
+    <path d="M675,908 L675,920 Q675,930 668,936 L660,941"/>
+    <path d="M725,908 L725,916 Q725,924 733,928 L749,936"/>
+    <path d="M777,940 L793,952 Q800,957 800,963"/>
+    <path d="M800,1007 Q800,1013 792,1013 L713,1013 Q705,1013 705,1005 L705,884 L703,877"/>
+  </g>
+  <circle cx="650" cy="946" r="14" fill="#e8a33d" stroke="#7a5510" stroke-width="1.5"/>
+  <text x="650" y="976" font-size="10" fill="#7a5510" text-anchor="middle" font-weight="bold">.1µF</text>
+  <circle cx="763" cy="940" r="14" fill="#e8a33d" stroke="#7a5510" stroke-width="1.5"/>
+  <text x="748" y="972" font-size="10" fill="#7a5510" text-anchor="middle" font-weight="bold">.022µF</text>
+  <rect x="793" y="963" width="14" height="44" rx="4" fill="#d8c9a3" stroke="#6b5b35" stroke-width="1.5"/>
+  <line x1="793" y1="974" x2="807" y2="974" stroke="#6b5b35" stroke-width="2"/>
+  <line x1="793" y1="984" x2="807" y2="984" stroke="#6b5b35" stroke-width="2"/>
+  <line x1="793" y1="994" x2="807" y2="994" stroke="#6b5b35" stroke-width="2"/>
+  <text x="786" y="990" font-size="10" fill="#6b5b35" text-anchor="end" font-weight="bold">4.7kΩ</text>
+  <text x="665" y="1072" font-size="10.5" fill="#555" text-anchor="middle" font-style="italic">Greasebucket tone network (factory: PCB soldered to these three lugs)</text>
+
+  <!-- ================= BLACK (GROUND) WIRES ================= -->
+  <g stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round">
+    <!-- bridge pickup ground -> vol casing R1 -->
+    <path d="M1024,208 Q1028,214 1028,222 L1028,425 Q1028,433 1020,433 L747,436"/>
+    <!-- vol casing R2 -> DPDT middle-right (ground pole common) -->
+    <path d="M747,470 L1077,470 Q1085,470 1085,478 L1085,792 Q1085,800 1077,800 L980,800"/>
+    <!-- vol casing R3 -> body ground lugs -->
+    <path d="M731,515 L852,515 Q860,515 860,523 L860,542 Q860,548 866,548"/>
+    <!-- vol casing B1 -> tone casing -->
+    <path d="M692,540 L692,740"/>
+    <!-- vol gnd lug -> casing -->
+    <path d="M725,545 Q727,532 726,523"/>
+    <!-- jack sleeve -> vol casing L2 (hops over neck cable) -->
+    <path d="M292,918 L387,918 Q395,918 395,910 L395,508 Q395,500 403,500 L421,500 A9 9 0 0 1 439,500 L601,500"/>
+  </g>
+
+  <!-- ================= NECK CABLE (jacket) ================= -->
+  <path d="M370,208 Q430,225 430,262 L430,1012 Q430,1040 458,1040 L816,1040" stroke="#26262a" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <ellipse cx="818" cy="1040" rx="7" ry="9" fill="#26262a"/>
+  <!-- bare/shield branch -> vol casing L1 -->
+  <path d="M432,446 L602,446" stroke="#b39b62" stroke-width="3.5" fill="none"/>
+  <!-- neck green + black (series link) -> DPDT UP-row right lug -->
+  <path d="M818,1039 L1022,1039 Q1031,1039 1031,1030 L1031,848 Q1031,841 1023,841 L980,841" stroke="#2e9e44" stroke-width="4" fill="none"/>
+  <path d="M818,1045 L1026,1045 Q1039,1045 1039,1032 L1039,851 Q1039,845 1031,845 L980,844" stroke="#1c1c1c" stroke-width="4" fill="none"/>
+  <!-- neck red (split hot) -> DPDT UP-row left lug -->
+  <path d="M818,1037 Q880,1032 880,1020 L880,852 Q880,844 872,844 L862,841" stroke="#cc2b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- ================= RED WIRES (bridge hot) ================= -->
+  <path d="M1008,205 Q1005,210 1005,218 L1005,318 Q1005,326 997,326 L798,326 Q790,326 790,318 L790,190 Q790,182 782,182 L762,181" stroke="#cc2b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- ================= WHITE WIRES (dark casing + white core) ================= -->
+  <g fill="none" stroke-linecap="round">
+    <!-- 3-way common -> volume IN -->
+    <path d="M592,215 L564,215 Q556,215 556,223 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#8a8a8a" stroke-width="6.5"/>
+    <path d="M592,215 L564,215 Q556,215 556,223 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#ffffff" stroke-width="4"/>
+    <!-- volume IN -> tone IN (greasebucket feed) -->
+    <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#8a8a8a" stroke-width="6.5"/>
+    <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#ffffff" stroke-width="4"/>
+    <!-- volume OUT (wiper) -> jack tip (hops over greasebucket feed) -->
+    <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#8a8a8a" stroke-width="6.5"/>
+    <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#ffffff" stroke-width="4"/>
+    <!-- DPDT COM left -> 3-way NECK lug (hops over 3-way common wire) -->
+    <path d="M845,800 L808,800 Q800,800 800,792 L800,353 Q800,345 792,345 L565,345 A9 9 0 0 0 547,345 Q544,345 544,338 L544,288 Q544,280 552,280 L588,280" stroke="#8a8a8a" stroke-width="6.5"/>
+    <path d="M845,800 L808,800 Q800,800 800,792 L800,353 Q800,345 792,345 L565,345 A9 9 0 0 0 547,345 Q544,345 544,338 L544,288 Q544,280 552,280 L588,280" stroke="#ffffff" stroke-width="4"/>
+    <!-- neck white (full-HB hot) -> DPDT DN-row left lug (hops over the wire above) -->
+    <path d="M820,1036 Q835,1032 835,1020 L835,809 A9 9 0 0 0 835,791 L835,770 Q835,762 843,762 L845,762" stroke="#8a8a8a" stroke-width="6.5"/>
+    <path d="M820,1036 Q835,1032 835,1020 L835,809 A9 9 0 0 0 835,791 L835,770 Q835,762 843,762 L845,762" stroke="#ffffff" stroke-width="4"/>
+  </g>
+
+  <!-- ================= SOLDER DOTS ================= -->
+  <g fill="#444">
+    <circle cx="608" cy="446" r="6"/>   <!-- bare -> vol casing -->
+    <circle cx="609" cy="500" r="6"/>   <!-- jack sleeve -> vol casing -->
+    <circle cx="739" cy="437" r="6"/>   <!-- bridge black -> vol casing -->
+    <circle cx="747" cy="470" r="6"/>   <!-- -> DPDT ground -->
+    <circle cx="731" cy="515" r="6"/>   <!-- -> body lugs -->
+    <circle cx="692" cy="540" r="6"/>   <!-- -> tone casing jumper -->
+    <circle cx="726" cy="521" r="6"/>   <!-- vol gnd lug jumper -->
+    <circle cx="692" cy="740" r="6"/>   <!-- jumper arrives tone casing -->
+    <circle cx="703" cy="877" r="6"/>   <!-- 4.7k resistor -> tone casing -->
+    <circle cx="625" cy="558" r="4.5"/><circle cx="675" cy="558" r="4.5"/><circle cx="725" cy="558" r="4.5"/>
+    <circle cx="625" cy="900" r="4.5"/><circle cx="675" cy="900" r="4.5"/><circle cx="725" cy="900" r="4.5"/>
+    <circle cx="596" cy="180" r="4.5"/><circle cx="596" cy="213" r="4.5"/><circle cx="596" cy="280" r="4.5"/>
+    <circle cx="853" cy="762" r="4.5"/><circle cx="853" cy="800" r="4.5"/><circle cx="853" cy="838" r="4.5"/>
+    <circle cx="972" cy="800" r="4.5"/><circle cx="972" cy="838" r="4.5"/>
+    <circle cx="284" cy="862" r="4.5"/><circle cx="284" cy="918" r="4.5"/>
+  </g>
+
+  <!-- ================= WIRE LABELS ================= -->
+  <g font-size="10" fill="#555" font-style="italic">
+    <text x="500" y="432" text-anchor="middle">bare/shield</text>
+    <text x="350" y="602" text-anchor="middle">to output jack</text>
+    <text x="890" y="316" text-anchor="middle">bridge hot (red)</text>
+    <text x="890" y="422" text-anchor="middle">bridge ground</text>
+    <text x="1020" y="462" text-anchor="middle">ground (from back of volume pot)</text>
+    <text x="447" y="690" text-anchor="middle" transform="rotate(-90 447 690)">neck cable (4-cond + bare)</text>
+    <text x="789" y="610" text-anchor="middle" transform="rotate(-90 789 610)">to 3-way NECK lug</text>
+    <text x="848" y="910" text-anchor="middle" transform="rotate(-90 848 910)">neck white (full hot)</text>
+    <text x="893" y="940" text-anchor="middle" transform="rotate(-90 893 940)">neck red (split hot)</text>
+    <text x="1050" y="930" text-anchor="middle" transform="rotate(-90 1050 930)">neck green+black (series link)</text>
+  </g>
+
+  <!-- ================= LEGEND BOXES ================= -->
+  <g font-size="11.5" fill="#1c1c1c">
+    <rect x="1120" y="260" width="340" height="112" rx="8" fill="#fbfaf7" stroke="#444" stroke-width="1.5"/>
+    <text x="1136" y="284" font-size="13" font-weight="bold">3-WAY SWITCH POSITIONS</text>
+    <text x="1136" y="308">1 (toward bridge) — bridge only</text>
+    <text x="1136" y="328">2 (middle) — bridge + neck</text>
+    <text x="1136" y="348">3 (toward neck) — neck only</text>
+
+    <rect x="1120" y="388" width="340" height="170" rx="8" fill="#fbfaf7" stroke="#444" stroke-width="1.5"/>
+    <text x="1136" y="412" font-size="13" font-weight="bold">TONE KNOB (PUSH-PULL)</text>
+    <text x="1136" y="436">DOWN — neck = full humbucker</text>
+    <text x="1136" y="456">UP — neck = single-coil (DoubleTap split,</text>
+    <text x="1148" y="472">no volume drop)</text>
+    <text x="1136" y="496" font-size="10.5" fill="#555">DPDT rows: knob DOWN engages the "DN" row ·</text>
+    <text x="1136" y="511" font-size="10.5" fill="#555">knob UP engages the "UP" row · middle = common.</text>
+    <text x="1136" y="526" font-size="10.5" fill="#555">Pot and switch are one push-pull unit, drawn</text>
+    <text x="1136" y="541" font-size="10.5" fill="#555">side by side for clarity.</text>
+
+    <rect x="1120" y="574" width="340" height="196" rx="8" fill="#fbfaf7" stroke="#444" stroke-width="1.5"/>
+    <text x="1136" y="598" font-size="13" font-weight="bold">PARTS (Fender part numbers)</text>
+    <text x="1136" y="622">Volume: 500 kΩ audio (0079409000)</text>
+    <text x="1136" y="642">Tone: 250 kΩ audio push-pull (7705104000)</text>
+    <text x="1136" y="662">3-way lever switch (0992041000)</text>
+    <text x="1136" y="682">Greasebucket: 0.022 µF + 4.7 kΩ ¼ W in series</text>
+    <text x="1148" y="698">to ground · 0.1 µF between input and wiper</text>
+    <text x="1148" y="714">(factory: PCB 7713546000 on the pot lugs —</text>
+    <text x="1148" y="730">discrete equivalent shown here)</text>
+    <text x="1136" y="752" font-size="10.5" fill="#555">Caps: film or ceramic both fine.</text>
+
+    <rect x="1120" y="786" width="340" height="272" rx="8" fill="#fbfaf7" stroke="#444" stroke-width="1.5"/>
+    <text x="1136" y="810" font-size="13" font-weight="bold">NOTES</text>
+    <text x="1136" y="834">1. Drawn from the BACK of the control plate,</text>
+    <text x="1148" y="850">as you see it while soldering.</text>
+    <text x="1136" y="874">2. DoubleTap colors ≠ standard 4-wire code:</text>
+    <text x="1148" y="890">WHITE = full-humbucker hot · RED = split hot</text>
+    <text x="1148" y="906">GREEN+BLACK (tied) = series link, grounded</text>
+    <text x="1148" y="922">only in split mode · BARE = always grounded.</text>
+    <text x="1136" y="946">3. Aftermarket push-pull? Verify with a meter:</text>
+    <text x="1148" y="962">knob down = middle row shorted to DN row.</text>
+    <text x="1136" y="986">4. Greasebucket rolls off highs without the</text>
+    <text x="1148" y="1002">bass bump of a normal tone control; on 10</text>
+    <text x="1148" y="1018">the wiper parks on the input lug (no load).</text>
+    <text x="1136" y="1042">5. Dots on pot casings = solder joints (grounds).</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="60" y="1108" font-size="10.5" fill="#888">Sources: Fender Service Manual PR5237 Rev. A (Am. Performer Telecaster HS, 011512XXXX, Apr 2019) · Greasebucket discrete values per Fender's Highway One circuit</text>
+</svg>

@@ -1,0 +1,849 @@
+<title>Tele HS → HH Rewire Guide</title>
+<style>
+  :root{
+    --bg:#e9e6df; --surface:#f7f5f0; --surface2:#efece4; --ink:#26241f; --muted:#716c60;
+    --line:#d5d0c4; --copper:#a8611f; --copper-ink:#8a4e15;
+    --remove:#b3372f; --remove-bg:#f3e3e0; --add:#3d7a4a; --add-bg:#e2ecdf;
+    --chip-border:#c9c3b5; --paper:#f7f5f0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1a17; --surface:#26231e; --surface2:#2e2a24; --ink:#eae5da; --muted:#a49d8e;
+      --line:#3a352d; --copper:#d68f4a; --copper-ink:#e0a468;
+      --remove:#e06055; --remove-bg:#3a2724; --add:#6fb37e; --add-bg:#25332a;
+      --chip-border:#4a443a;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c1a17; --surface:#26231e; --surface2:#2e2a24; --ink:#eae5da; --muted:#a49d8e;
+    --line:#3a352d; --copper:#d68f4a; --copper-ink:#e0a468;
+    --remove:#e06055; --remove-bg:#3a2724; --add:#6fb37e; --add-bg:#25332a;
+    --chip-border:#4a443a;
+  }
+  :root[data-theme="light"]{
+    --bg:#e9e6df; --surface:#f7f5f0; --surface2:#efece4; --ink:#26241f; --muted:#716c60;
+    --line:#d5d0c4; --copper:#a8611f; --copper-ink:#8a4e15;
+    --remove:#b3372f; --remove-bg:#f3e3e0; --add:#3d7a4a; --add-bg:#e2ecdf;
+    --chip-border:#c9c3b5;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg); color:var(--ink); margin:0;
+    font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    line-height:1.55; font-size:16px;}
+  .wrap{max-width:1280px; margin:0 auto; padding:28px 24px 80px;}
+  h1,h2,h3,.sans{font-family:"Avenir Next",Avenir,Futura,"Segoe UI",system-ui,sans-serif;}
+  .mono{font-family:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;}
+
+  header.top{display:flex; flex-wrap:wrap; align-items:flex-end; gap:18px; margin-bottom:18px;}
+  .eyebrow{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:11px; letter-spacing:.18em;
+    color:var(--copper); text-transform:uppercase; margin:0 0 6px;}
+  h1{font-size:clamp(24px,3.4vw,34px); font-weight:600; margin:0; text-wrap:balance; line-height:1.15;}
+  .lede{max-width:62ch; color:var(--muted); margin:10px 0 0;}
+  .progress{margin-left:auto; text-align:right; min-width:170px;}
+  .progress .count{font-family:"SF Mono",Menlo,monospace; font-size:13px; color:var(--muted);}
+  .bar{height:6px; background:var(--surface2); border:1px solid var(--line); border-radius:99px; margin-top:6px; overflow:hidden;}
+  .bar i{display:block; height:100%; width:0%; background:var(--copper); border-radius:99px; transition:width .3s;}
+  .reset{background:none; border:none; color:var(--muted); font-family:"SF Mono",Menlo,monospace;
+    font-size:11px; cursor:pointer; padding:4px 0; text-decoration:underline;}
+  .reset:hover{color:var(--copper);}
+
+  nav.tabs{display:flex; gap:8px; margin:22px 0 20px; flex-wrap:wrap;}
+  .tab{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12.5px; letter-spacing:.06em;
+    padding:10px 18px; border-radius:8px; border:1.5px solid var(--line); background:var(--surface);
+    color:var(--muted); cursor:pointer;}
+  .tab[aria-selected="true"]{border-color:var(--copper); color:var(--ink); background:var(--surface2);
+    box-shadow:inset 0 -2px 0 var(--copper);}
+  .tab:focus-visible,.step:focus-visible,.reset:focus-visible,.zoombtn:focus-visible{outline:2px solid var(--copper); outline-offset:2px;}
+
+  .phase-note{font-size:14.5px; color:var(--muted); margin:0 0 16px; max-width:70ch;}
+  .phase-note b{color:var(--ink);}
+
+  .layout{display:grid; grid-template-columns:400px 1fr; gap:22px; align-items:start;}
+  @media (max-width:960px){ .layout{grid-template-columns:1fr;} .diagram-card{position:static!important;} }
+
+  ol.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .step{display:grid; grid-template-columns:34px 1fr 28px; gap:12px; width:100%; text-align:left;
+    background:var(--surface); border:1.5px solid var(--line); border-radius:10px;
+    padding:13px 14px; cursor:pointer; color:var(--ink); font:inherit; align-items:start;}
+  .step:hover{border-color:var(--copper);}
+  .step.active{border-color:var(--copper); background:var(--surface2); box-shadow:0 1px 6px rgba(0,0,0,.07);}
+  .stepnum{font-family:"SF Mono",Menlo,monospace; font-size:13px; font-weight:700; width:30px; height:30px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center; margin-top:1px;}
+  .remove-phase .stepnum{background:var(--remove-bg); color:var(--remove);}
+  .install-phase .stepnum{background:var(--add-bg); color:var(--add);}
+  .step h3{margin:2px 0 3px; font-size:15px; font-weight:600; line-height:1.3;}
+  .step p{margin:0; font-size:13.8px; color:var(--muted);}
+  .step.active p{color:var(--ink);}
+  .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;}
+  .chip{font-family:"SF Mono",Menlo,monospace; font-size:10.5px; border:1px solid var(--chip-border);
+    border-radius:99px; padding:2px 9px 2px 6px; display:inline-flex; align-items:center; gap:5px; color:var(--muted);}
+  .chip i{width:9px; height:9px; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.35);}
+  .badge{font-family:"SF Mono",Menlo,monospace; font-size:10px; letter-spacing:.08em; color:var(--copper);
+    border:1px solid var(--copper); border-radius:4px; padding:1px 6px; margin-left:6px; white-space:nowrap;}
+  .check{width:22px; height:22px; border:1.5px solid var(--chip-border); border-radius:6px; background:var(--surface);
+    cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; color:transparent; margin-top:3px;}
+  .check.done{background:var(--add); border-color:var(--add); color:#fff;}
+  .step.checked h3{text-decoration:line-through; text-decoration-thickness:1px; color:var(--muted);}
+
+  .diagram-card{position:sticky; top:16px; background:var(--paper); border:1.5px solid var(--line);
+    border-radius:12px; overflow:hidden;}
+  .diagram-head{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line);
+    background:var(--surface2); color:var(--ink);}
+  .diagram-head .t{font-family:"Avenir Next",Avenir,Futura,system-ui,sans-serif; font-weight:600; font-size:13.5px;}
+  .diagram-head .hint{font-size:12px; color:var(--muted); margin-left:auto; font-style:italic;}
+  .zoombtn{font-family:"SF Mono",Menlo,monospace; font-size:11px; border:1px solid var(--line); background:var(--surface);
+    color:var(--muted); border-radius:6px; padding:4px 10px; cursor:pointer;}
+  .zoombtn[aria-pressed="true"]{border-color:var(--copper); color:var(--copper);}
+  .scroller{overflow:auto; max-height:78vh; background:#f7f5f0;}
+  .scroller svg{display:block; width:100%; height:auto; transition:width .25s;}
+  .scroller.zoomed svg{width:175%;}
+
+  /* wire highlighting */
+  svg .base, svg [data-w]{transition:opacity .25s;}
+  svg.focused .base{opacity:.32;}
+  svg.focused [data-w]{opacity:.10;}
+  svg.focused [data-w].hl{opacity:1;}
+  @media (prefers-reduced-motion: reduce){ svg .base, svg [data-w], .bar i, .scroller svg{transition:none;} }
+
+  /* compare tab */
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:1020px){ .compare-grid{grid-template-columns:1fr;} }
+  .compare-grid .diagram-card{position:static;}
+  .cmp-label{font-family:"SF Mono",Menlo,monospace; font-size:11px; letter-spacing:.14em;}
+  .cmp-label.before{color:var(--remove);} .cmp-label.after{color:var(--add);}
+  section.panel{margin-top:26px;}
+  .panel h2{font-size:19px; font-weight:600; margin:0 0 12px;}
+  .cards2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:860px){ .cards2{grid-template-columns:1fr;} }
+  .card{background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:18px 20px;}
+  .card h2{font-size:16px;}
+  .card ul{margin:8px 0 0; padding-left:20px;}
+  .card li{margin:7px 0; font-size:14.5px;}
+  .card li b{font-family:"Avenir Next",Avenir,system-ui,sans-serif; font-weight:600;}
+  table.codes{width:100%; border-collapse:collapse; font-size:14px; margin-top:8px;}
+  .codes th{font-family:"Avenir Next",Avenir,system-ui,sans-serif; font-weight:600; font-size:12.5px;
+    text-align:left; padding:8px 10px; border-bottom:2px solid var(--line);}
+  .codes td{padding:8px 10px; border-bottom:1px solid var(--line); font-family:"SF Mono",Menlo,monospace; font-size:12px;}
+  .codes td:first-child{font-family:inherit; font-size:14px;}
+  .sw{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.35);vertical-align:-1px;margin-right:5px;}
+  .posrow{display:flex; gap:8px; margin:12px 0 14px; flex-wrap:wrap;}
+  .posbtn{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12px; letter-spacing:.05em;
+    padding:9px 16px; border-radius:8px; border:1.5px solid var(--line); background:var(--surface2);
+    color:var(--muted); cursor:pointer;}
+  .posbtn:hover{border-color:var(--copper);}
+  .posbtn[aria-pressed="true"]{border-color:var(--copper); color:var(--copper); background:var(--surface);
+    box-shadow:inset 0 -2px 0 var(--copper);}
+  .posbtn:focus-visible{outline:2px solid var(--copper); outline-offset:2px;}
+  .pos-hint,.pos-foot{color:var(--muted); font-size:13.5px; margin:6px 0 0;}
+  .pos-caps{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:4px 0 12px;}
+  @media (max-width:860px){ .pos-caps{grid-template-columns:1fr;} }
+  .pos-caps p{margin:6px 0 0; font-size:14px;}
+  .hidden{display:none!important;}
+  footer.pagefoot{margin-top:42px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px;}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Pickup swap guide · American Performer Telecaster Hum</p>
+      <h1>Out with the Fender set, in with the Duncan &amp; DiMarzio</h1>
+      <p class="lede">Every step below lights up the exact wire on the diagram. Work the <b>Remove</b> list first,
+        then the <b>Install</b> list. The switch, pots, Greasebucket network and jack all stay soldered — you only touch pickup wires and two harness wires.</p>
+    </div>
+    <div class="progress">
+      <span class="count" id="progText">0 / 17 done</span>
+      <div class="bar"><i id="progBar"></i></div>
+      <button class="reset" id="resetBtn">clear progress</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-remove" aria-selected="true">1 — REMOVE OLD</button>
+    <button class="tab" role="tab" id="tab-install" aria-selected="false">2 — INSTALL NEW</button>
+    <button class="tab" role="tab" id="tab-compare" aria-selected="false">COMPARE</button>
+  </nav>
+
+  <!-- ============ REMOVE ============ -->
+  <div id="panel-remove" class="remove-phase">
+    <p class="phase-note">Diagram shows the <b>factory wiring</b> (back of the control plate). Click a step to see its wire; tick it off when done. Steps 1–3 free the bridge single-coil, 4–7 free the DoubleTap humbucker, 8 strips the leftovers.</p>
+    <div class="layout">
+      <ol class="steps" id="list-remove"></ol>
+      <div class="diagram-card" id="card-old">
+        <div class="diagram-head">
+          <span class="cmp-label before">BEFORE</span><span class="t">Factory Tele HS wiring</span>
+          <span class="hint">click a step to highlight</span>
+          <button class="zoombtn" data-zoom aria-pressed="false">zoom</button>
+        </div>
+        <div class="scroller" id="slot-old"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INSTALL ============ -->
+  <div id="panel-install" class="install-phase hidden">
+    <p class="phase-note">Diagram shows the <b>finished conversion</b>. Grounds go on first (they anchor the cable), hots second, links last. Watch the color codes — <b>Duncan's hot is black, DiMarzio's hot is red</b>, and each brand's link pair is different.</p>
+    <div class="layout">
+      <ol class="steps" id="list-install"></ol>
+      <div class="diagram-card" id="card-new">
+        <div class="diagram-head">
+          <span class="cmp-label after">AFTER</span><span class="t">SD '59 + Super Distortion T wiring</span>
+          <span class="hint">click a step to highlight</span>
+          <button class="zoombtn" data-zoom aria-pressed="false">zoom</button>
+        </div>
+        <div class="scroller" id="slot-new"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COMPARE ============ -->
+  <div id="panel-compare" class="hidden">
+    <p class="phase-note">Same control plate, same signal path, same Greasebucket. What changes is everything upstream of the switch and push-pull.</p>
+
+    <div class="card" style="margin-bottom:18px">
+      <h2>What each switch position does</h2>
+      <p class="pos-hint">Pick a lever position — the live signal path lights up in both diagrams below.</p>
+      <div class="posrow">
+        <button class="posbtn" data-pos="0" aria-pressed="false">1 — BRIDGE</button>
+        <button class="posbtn" data-pos="1" aria-pressed="false">2 — BOTH</button>
+        <button class="posbtn" data-pos="2" aria-pressed="false">3 — NECK</button>
+      </div>
+      <div class="pos-caps hidden" id="posCaps">
+        <div><span class="cmp-label before">BEFORE — FACTORY</span><p id="posOld"></p></div>
+        <div><span class="cmp-label after">AFTER — DUNCAN / DIMARZIO</span><p id="posNew"></p></div>
+      </div>
+      <p class="pos-foot">Every position ends the same way: jumpered output rail → volume input → volume wiper → jack tip, with the Greasebucket tapping the volume input.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="diagram-card">
+        <div class="diagram-head"><span class="cmp-label before">BEFORE</span><span class="t">Factory HS</span>
+          <button class="zoombtn" data-zoom aria-pressed="false" style="margin-left:auto">zoom</button></div>
+        <div class="scroller" id="cslot-old"></div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-head"><span class="cmp-label after">AFTER</span><span class="t">Duncan / DiMarzio HH</span>
+          <button class="zoombtn" aria-pressed="false" data-zoom style="margin-left:auto">zoom</button></div>
+        <div class="scroller" id="cslot-new"></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="cards2">
+        <div class="card">
+          <h2>The four real wiring differences</h2>
+          <ul>
+            <li><b>Neck hot path.</b> The DoubleTap's hot ran <i>through</i> the push-pull (it swapped between two hot wires). The '59's black hot goes <b>straight to the 3-way switch</b>.</li>
+            <li><b>What the pull does.</b> Before: split the neck only, using Fender's tap scheme. After: grounds <b>two series links</b> — both humbuckers split at once.</li>
+            <li><b>The bridge grows wires.</b> The Yosemite single-coil had two (hot + ground). The Super Distortion T has five, adding a tied black+white link pair to the push-pull.</li>
+            <li><b>Split ground moved.</b> The DPDT's ground used to come from the volume casing; it now comes from the tone casing next door, plus a jumper across the two UP-row lugs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Untouched — leave all of this alone</h2>
+          <ul>
+            <li>3-way <b>output rail → volume input</b> (white)</li>
+            <li><b>Volume wiper → jack tip</b>, and jack sleeve → volume casing</li>
+            <li><b>Greasebucket network</b> on the tone pot (0.022 µF + 4.7 kΩ to ground, 0.1 µF input↔wiper) and its feed from the volume input lug</li>
+            <li>Volume→tone <b>casing ground jumper</b>, volume ground-lug jumper, and the two body shielding ring lugs</li>
+            <li>Pots and switch themselves — 500K volume, 250K push-pull, 3-way</li>
+            <li>The 3-way's <b>factory jumpers</b> (two adjacent-lug pairs + the long yellow cross-run) — they merge four throw lugs into one <b>output rail</b>; each pickup rides its own pole's end lug and meets the rail in two lever positions, overlapping in the middle for "both"</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="card">
+        <h2>Wire color decoder — three brands, three codes</h2>
+        <table class="codes">
+          <thead><tr><th>Pickup</th><th>Hot</th><th>Series link (tie together)</th><th>Ground</th></tr></thead>
+          <tbody>
+            <tr><td>Fender DoubleTap <span style="color:var(--muted)">(removed)</span></td>
+              <td><span class="sw" style="background:#fff"></span>white <span style="color:var(--muted)">/ full</span> · <span class="sw" style="background:#cc2b2b"></span>red <span style="color:var(--muted)">/ split</span></td>
+              <td><span class="sw" style="background:#2e9e44"></span>green + <span class="sw" style="background:#1c1c1c"></span>black</td>
+              <td>bare only</td></tr>
+            <tr><td>Seymour Duncan '59 <span style="color:var(--muted)">(neck)</span></td>
+              <td><span class="sw" style="background:#1c1c1c"></span>black</td>
+              <td><span class="sw" style="background:#fff"></span>white + <span class="sw" style="background:#cc2b2b"></span>red</td>
+              <td><span class="sw" style="background:#2e9e44"></span>green + <span class="sw" style="background:#b39b62"></span>bare</td></tr>
+            <tr><td>DiMarzio Super Distortion T <span style="color:var(--muted)">(bridge)</span></td>
+              <td><span class="sw" style="background:#cc2b2b"></span>red</td>
+              <td><span class="sw" style="background:#1c1c1c"></span>black + <span class="sw" style="background:#fff"></span>white</td>
+              <td><span class="sw" style="background:#2e9e44"></span>green + <span class="sw" style="background:#b39b62"></span>bare</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--muted); font-size:13.5px; margin:12px 0 0;">Duncan's <b>hot</b> color is DiMarzio's <b>link</b> color — never copy lug positions by wire color between brands. If position 2 hums with both coils split, swap one pickup's link pair polarity.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pagefoot">Factory circuit verified against Fender Service Manual PR5237 Rev. A (011512XXXX). Pickup codes per Seymour Duncan and DiMarzio 4-conductor standards. Diagrams drawn from the back of the control plate.</footer>
+</div>
+
+<!-- ================== BEFORE SVG (factory HS) ================== -->
+<template id="tpl-old">
+<svg id="svg-old" xmlns="http://www.w3.org/2000/svg" viewBox="60 78 1290 1010" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Factory Tele HS wiring diagram">
+  <g class="base">
+    <rect x="520" y="100" width="300" height="920" rx="150" fill="#efece5" stroke="#333" stroke-width="2"/>
+    <text x="240" y="102" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">NECK PICKUP</text>
+    <rect x="75" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+    <rect x="385" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+    <circle cx="85" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <circle cx="395" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <rect x="95" y="110" width="290" height="105" rx="8" fill="#e8e5de" stroke="#333" stroke-width="2"/>
+    <rect x="110" y="120" width="125" height="85" rx="20" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <rect x="245" y="120" width="125" height="85" rx="20" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <g fill="#8f8b82"><circle cx="132" cy="162" r="7"/><circle cx="160" cy="162" r="7"/><circle cx="188" cy="162" r="7"/><circle cx="216" cy="162" r="7"/></g>
+    <text x="240" y="240" font-size="10.5" fill="#555" text-anchor="middle">Fender DoubleTap™ humbucker · 4-conductor + bare shield</text>
+    <text x="1135" y="90" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">BRIDGE PICKUP</text>
+    <rect x="990" y="100" width="290" height="105" rx="12" fill="#efece5" stroke="#333" stroke-width="2"/>
+    <rect x="1015" y="115" width="240" height="70" rx="30" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <g fill="#8f8b82"><circle cx="1055" cy="150" r="7"/><circle cx="1087" cy="150" r="7"/><circle cx="1119" cy="150" r="7"/><circle cx="1151" cy="150" r="7"/><circle cx="1183" cy="150" r="7"/><circle cx="1215" cy="150" r="7"/></g>
+    <circle cx="1003" cy="112" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <circle cx="1267" cy="112" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <text x="1135" y="230" font-size="10.5" fill="#555" text-anchor="middle">Fender Yosemite™ single-coil (on Tele bridge plate)</text>
+    <rect x="610" y="150" width="130" height="170" rx="10" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+    <line x1="675" y1="150" x2="675" y2="112" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="675" cy="106" rx="9" ry="12" fill="#b8b4aa" stroke="#333" stroke-width="1.5"/>
+    <text x="675" y="336" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">3-WAY SWITCH</text>
+    <circle cx="596" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="596" cy="213" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="213" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="596" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+    <text x="615" y="184" font-size="10.5" fill="#333">OUT (to vol)</text>
+    <text x="766" y="168" font-size="10.5" fill="#333">BRIDGE</text>
+    <text x="615" y="284" font-size="10.5" fill="#333">NECK</text>
+    <circle cx="596" cy="247" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="247" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="213" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="213" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="247" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="247" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+    <text x="754" y="304" font-size="9.5" fill="#777" text-anchor="middle">output rail</text>
+    <circle cx="675" cy="470" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+    <text x="675" y="462" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">VOLUME</text>
+    <text x="675" y="481" font-size="11" fill="#555" text-anchor="middle">500K audio</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><rect x="617" y="542" width="16" height="26" rx="3"/><rect x="667" y="542" width="16" height="26" rx="3"/><rect x="717" y="542" width="16" height="26" rx="3"/></g>
+    <circle cx="625" cy="558" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="675" cy="558" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="725" cy="558" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="608" y="580" font-size="9.5" fill="#555" text-anchor="end">in</text>
+    <text x="700" y="585" font-size="9.5" fill="#555">out</text>
+    <text x="744" y="572" font-size="9.5" fill="#555">gnd</text>
+    <circle cx="675" cy="810" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+    <text x="675" y="797" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">TONE</text>
+    <text x="675" y="816" font-size="11" fill="#555" text-anchor="middle">250K audio</text>
+    <text x="675" y="832" font-size="11" fill="#555" text-anchor="middle">push-pull</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><rect x="617" y="885" width="16" height="26" rx="3"/><rect x="667" y="885" width="16" height="26" rx="3"/><rect x="717" y="885" width="16" height="26" rx="3"/></g>
+    <circle cx="625" cy="900" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="675" cy="900" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="725" cy="900" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="606" y="920" font-size="9.5" fill="#555" text-anchor="end">in</text>
+    <text x="702" y="937" font-size="9.5" fill="#555">wiper</text>
+    <rect x="855" y="735" width="115" height="113" rx="8" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+    <text x="912" y="752" font-size="10" font-weight="bold" fill="#333" text-anchor="middle">DPDT</text>
+    <text x="912" y="770" font-size="9" fill="#777" text-anchor="middle">DN</text>
+    <text x="912" y="806" font-size="9" fill="#777" text-anchor="middle">COM</text>
+    <text x="912" y="841" font-size="9" fill="#777" text-anchor="middle">UP</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><circle cx="853" cy="762" r="8"/><circle cx="853" cy="800" r="8"/><circle cx="853" cy="838" r="8"/><circle cx="972" cy="762" r="8"/><circle cx="972" cy="800" r="8"/><circle cx="972" cy="838" r="8"/></g>
+    <g fill="#f7f5f0" stroke="#333"><circle cx="853" cy="762" r="3"/><circle cx="853" cy="800" r="3"/><circle cx="853" cy="838" r="3"/><circle cx="972" cy="762" r="3"/><circle cx="972" cy="800" r="3"/><circle cx="972" cy="838" r="3"/></g>
+    <text x="983" y="752" font-size="9" fill="#999">n/c</text>
+    <circle cx="240" cy="880" r="40" fill="#dcd8cf" stroke="#333" stroke-width="2"/>
+    <circle cx="240" cy="880" r="16" fill="#f7f5f0" stroke="#333" stroke-width="1.5"/>
+    <rect x="270" y="852" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <rect x="270" y="908" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="284" cy="862" r="3.5" fill="#f7f5f0" stroke="#333"/><circle cx="284" cy="918" r="3.5" fill="#f7f5f0" stroke="#333"/>
+    <text x="240" y="948" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">OUTPUT JACK</text>
+    <text x="296" y="848" font-size="9" fill="#555">tip</text>
+    <text x="298" y="938" font-size="9" fill="#555">sleeve</text>
+    <rect x="868" y="542" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="892" cy="548" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="892" cy="548" r="4" fill="#f7f5f0" stroke="#333"/>
+    <rect x="868" y="590" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="892" cy="596" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="892" cy="596" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="910" y="628" font-size="10" fill="#555" text-anchor="middle">2× ring lugs screwed to body</text>
+    <text x="910" y="642" font-size="10" fill="#555" text-anchor="middle">(cavity-shielding ground)</text>
+    <g stroke="#444" stroke-width="2.5" fill="none">
+      <path d="M625,908 L625,920 Q625,930 632,936 L640,941"/>
+      <path d="M675,908 L675,920 Q675,930 668,936 L660,941"/>
+      <path d="M725,908 L725,916 Q725,924 733,928 L749,936"/>
+      <path d="M777,940 L793,952 Q800,957 800,963"/>
+      <path d="M800,1007 Q800,1013 792,1013 L713,1013 Q705,1013 705,1005 L705,884 L703,877"/>
+    </g>
+    <circle cx="650" cy="946" r="14" fill="#e8a33d" stroke="#7a5510" stroke-width="1.5"/>
+    <text x="650" y="976" font-size="10" fill="#7a5510" text-anchor="middle" font-weight="bold">.1µF</text>
+    <circle cx="763" cy="940" r="14" fill="#e8a33d" stroke="#7a5510" stroke-width="1.5"/>
+    <text x="748" y="972" font-size="10" fill="#7a5510" text-anchor="middle" font-weight="bold">.022µF</text>
+    <rect x="793" y="963" width="14" height="44" rx="4" fill="#d8c9a3" stroke="#6b5b35" stroke-width="1.5"/>
+    <line x1="793" y1="974" x2="807" y2="974" stroke="#6b5b35" stroke-width="2"/><line x1="793" y1="984" x2="807" y2="984" stroke="#6b5b35" stroke-width="2"/><line x1="793" y1="994" x2="807" y2="994" stroke="#6b5b35" stroke-width="2"/>
+    <text x="786" y="990" font-size="10" fill="#6b5b35" text-anchor="end" font-weight="bold">4.7kΩ</text>
+    <text x="665" y="1072" font-size="10.5" fill="#555" text-anchor="middle" font-style="italic">Greasebucket tone network</text>
+    <circle cx="703" cy="877" r="6" fill="#444"/>
+    <g fill="#444"><circle cx="625" cy="558" r="4.5"/><circle cx="675" cy="558" r="4.5"/><circle cx="725" cy="558" r="4.5"/><circle cx="625" cy="900" r="4.5"/><circle cx="675" cy="900" r="4.5"/><circle cx="725" cy="900" r="4.5"/><circle cx="596" cy="180" r="4.5"/><circle cx="596" cy="213" r="4.5"/><circle cx="596" cy="280" r="4.5"/><circle cx="853" cy="762" r="4.5"/><circle cx="853" cy="800" r="4.5"/><circle cx="853" cy="838" r="4.5"/><circle cx="972" cy="800" r="4.5"/><circle cx="972" cy="838" r="4.5"/><circle cx="284" cy="862" r="4.5"/><circle cx="284" cy="918" r="4.5"/></g>
+  </g>
+
+  <g data-w="misc">
+    <g stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M731,515 L852,515 Q860,515 860,523 L860,542 Q860,548 866,548"/>
+      <path d="M692,540 L692,740"/>
+      <path d="M725,545 Q727,532 726,523"/>
+      <path d="M292,918 L387,918 Q395,918 395,910 L395,508 Q395,500 403,500 L421,500 A9 9 0 0 1 439,500 L601,500"/>
+    </g>
+    <line x1="892" y1="558" x2="892" y2="586" stroke="#1c1c1c" stroke-width="4"/>
+  </g>
+  <g data-w="rail">
+    <path d="M590,186 C577,193 577,207 590,213" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M590,186 C577,193 577,207 590,213" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M760,253 C773,260 773,274 760,281" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M760,253 C773,260 773,274 760,281" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M604,216 L746,244" stroke="#d8b93c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#444"><circle cx="754" cy="247" r="4.5"/><circle cx="754" cy="280" r="4.5"/><circle cx="754" cy="180" r="4.5"/></g>
+  </g>
+  <g data-w="misc">
+    <g fill="none" stroke-linecap="round">
+      <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <g fill="#444"><circle cx="609" cy="500" r="6"/><circle cx="731" cy="515" r="6"/><circle cx="692" cy="540" r="6"/><circle cx="726" cy="521" r="6"/><circle cx="692" cy="740" r="6"/></g>
+  </g>
+  <g data-w="sig">
+    <g fill="none" stroke-linecap="round">
+      <path d="M592,215 L564,215 Q556,215 556,223 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M592,215 L564,215 Q556,215 556,223 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#ffffff" stroke-width="4"/>
+      <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <text x="350" y="602" font-size="10" fill="#555" font-style="italic" text-anchor="middle">to output jack</text>
+  </g>
+
+  <g data-w="o-cable">
+    <path d="M370,208 Q430,225 430,262 L430,1012 Q430,1040 458,1040 L816,1040" stroke="#26262a" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <ellipse cx="818" cy="1040" rx="7" ry="9" fill="#26262a"/>
+    <text x="447" y="690" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 447 690)">neck cable (4-cond + bare)</text>
+  </g>
+
+  <g data-w="o-neck-bare">
+    <path d="M432,446 L602,446" stroke="#b39b62" stroke-width="3.5" fill="none"/>
+    <circle cx="608" cy="446" r="6" fill="#444"/>
+    <text x="500" y="432" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bare/shield</text>
+  </g>
+
+  <g data-w="o-neck-gb">
+    <path d="M818,1039 L1022,1039 Q1031,1039 1031,1030 L1031,848 Q1031,841 1023,841 L980,841" stroke="#2e9e44" stroke-width="4" fill="none"/>
+    <path d="M818,1045 L1026,1045 Q1039,1045 1039,1032 L1039,851 Q1039,845 1031,845 L980,844" stroke="#1c1c1c" stroke-width="4" fill="none"/>
+    <text x="1050" y="930" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 1050 930)">neck green+black (series link)</text>
+  </g>
+
+  <g data-w="o-neck-red">
+    <path d="M818,1037 Q880,1032 880,1020 L880,852 Q880,844 872,844 L862,841" stroke="#cc2b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="893" y="940" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 893 940)">neck red (split hot)</text>
+  </g>
+
+  <g data-w="o-neck-white">
+    <path d="M820,1036 Q835,1032 835,1020 L835,809 A9 9 0 0 0 835,791 L835,770 Q835,762 843,762 L845,762" stroke="#8a8a8a" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <path d="M820,1036 Q835,1032 835,1020 L835,809 A9 9 0 0 0 835,791 L835,770 Q835,762 843,762 L845,762" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="848" y="910" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 848 910)">neck white (full hot)</text>
+  </g>
+
+  <g data-w="o-bridge-red">
+    <path d="M1008,205 Q1005,210 1005,218 L1005,318 Q1005,326 997,326 L798,326 Q790,326 790,318 L790,190 Q790,182 782,182 L762,181" stroke="#cc2b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="890" y="316" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bridge hot (red)</text>
+  </g>
+
+  <g data-w="o-bridge-black">
+    <path d="M1024,208 Q1028,214 1028,222 L1028,425 Q1028,433 1020,433 L747,436" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="739" cy="437" r="6" fill="#444"/>
+    <text x="890" y="422" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bridge ground</text>
+  </g>
+
+  <g data-w="o-feed">
+    <path d="M845,800 L808,800 Q800,800 800,792 L800,353 Q800,345 792,345 L565,345 A9 9 0 0 0 547,345 Q544,345 544,338 L544,288 Q544,280 552,280 L588,280" stroke="#8a8a8a" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <path d="M845,800 L808,800 Q800,800 800,792 L800,353 Q800,345 792,345 L565,345 A9 9 0 0 0 547,345 Q544,345 544,338 L544,288 Q544,280 552,280 L588,280" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="789" y="610" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 789 610)">to 3-way NECK lug</text>
+  </g>
+
+  <g data-w="o-gndfeed">
+    <path d="M747,470 L1077,470 Q1085,470 1085,478 L1085,792 Q1085,800 1077,800 L980,800" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="747" cy="470" r="6" fill="#444"/>
+    <text x="1020" y="462" font-size="10" fill="#555" font-style="italic" text-anchor="middle">ground (from back of volume pot)</text>
+  </g>
+</svg>
+</template>
+
+<!-- ================== AFTER SVG (Duncan / DiMarzio HH) ================== -->
+<template id="tpl-new">
+<svg id="svg-new" xmlns="http://www.w3.org/2000/svg" viewBox="60 78 1290 1010" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Converted dual humbucker wiring diagram">
+  <g class="base">
+    <rect x="520" y="100" width="300" height="920" rx="150" fill="#efece5" stroke="#333" stroke-width="2"/>
+    <text x="240" y="102" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">NECK PICKUP</text>
+    <rect x="75" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+    <rect x="385" y="125" width="20" height="55" rx="4" fill="#dcd8cf" stroke="#333" stroke-width="1.5"/>
+    <circle cx="85" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <circle cx="395" cy="152" r="4" fill="none" stroke="#333" stroke-width="1.2"/>
+    <rect x="95" y="110" width="290" height="105" rx="8" fill="#e8e5de" stroke="#333" stroke-width="2"/>
+    <rect x="110" y="120" width="125" height="85" rx="20" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <rect x="245" y="120" width="125" height="85" rx="20" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <g fill="#8f8b82"><circle cx="132" cy="162" r="7"/><circle cx="160" cy="162" r="7"/><circle cx="188" cy="162" r="7"/><circle cx="216" cy="162" r="7"/></g>
+    <text x="240" y="240" font-size="10.5" fill="#555" text-anchor="middle">Seymour Duncan SH-1n '59 Model · 4-conductor + bare</text>
+    <text x="1135" y="90" font-size="12.5" font-weight="bold" fill="#1c1c1c" text-anchor="middle">BRIDGE PICKUP</text>
+    <rect x="990" y="100" width="290" height="105" rx="12" fill="#efece5" stroke="#333" stroke-width="2"/>
+    <rect x="1015" y="112" width="240" height="38" rx="17" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <rect x="1015" y="155" width="240" height="38" rx="17" fill="#d9d6cf" stroke="#333" stroke-width="1.5"/>
+    <g fill="#8f8b82"><circle cx="1055" cy="131" r="5.5"/><circle cx="1087" cy="131" r="5.5"/><circle cx="1119" cy="131" r="5.5"/><circle cx="1151" cy="131" r="5.5"/><circle cx="1183" cy="131" r="5.5"/><circle cx="1215" cy="131" r="5.5"/><circle cx="1055" cy="174" r="5.5"/><circle cx="1087" cy="174" r="5.5"/><circle cx="1119" cy="174" r="5.5"/><circle cx="1151" cy="174" r="5.5"/><circle cx="1183" cy="174" r="5.5"/><circle cx="1215" cy="174" r="5.5"/></g>
+    <text x="1055" y="230" font-size="10.5" fill="#555">DiMarzio DP318 Super Distortion T (4-cond + bare)</text>
+    <rect x="610" y="150" width="130" height="170" rx="10" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+    <line x1="675" y1="150" x2="675" y2="112" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="675" cy="106" rx="9" ry="12" fill="#b8b4aa" stroke="#333" stroke-width="1.5"/>
+    <text x="675" y="336" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">3-WAY SWITCH</text>
+    <circle cx="596" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="596" cy="213" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="213" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="596" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+    <text x="615" y="184" font-size="10.5" fill="#333">OUT (to vol)</text>
+    <text x="766" y="168" font-size="10.5" fill="#333">BRIDGE</text>
+    <text x="615" y="284" font-size="10.5" fill="#333">NECK</text>
+    <circle cx="596" cy="247" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="596" cy="247" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="180" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="180" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="213" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="213" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="247" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="247" r="3" fill="#f7f5f0" stroke="#333"/>
+    <circle cx="754" cy="280" r="8" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="754" cy="280" r="3" fill="#f7f5f0" stroke="#333"/>
+    <text x="754" y="304" font-size="9.5" fill="#777" text-anchor="middle">output rail</text>
+    <circle cx="675" cy="470" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+    <text x="675" y="462" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">VOLUME</text>
+    <text x="675" y="481" font-size="11" fill="#555" text-anchor="middle">500K audio</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><rect x="617" y="542" width="16" height="26" rx="3"/><rect x="667" y="542" width="16" height="26" rx="3"/><rect x="717" y="542" width="16" height="26" rx="3"/></g>
+    <circle cx="625" cy="558" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="675" cy="558" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="725" cy="558" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="608" y="580" font-size="9.5" fill="#555" text-anchor="end">in</text>
+    <text x="700" y="585" font-size="9.5" fill="#555">out</text>
+    <text x="744" y="572" font-size="9.5" fill="#555">gnd</text>
+    <circle cx="675" cy="810" r="72" fill="#e3e0d8" stroke="#333" stroke-width="2.5"/>
+    <text x="675" y="797" font-size="15" font-weight="bold" fill="#1c1c1c" text-anchor="middle">TONE</text>
+    <text x="675" y="816" font-size="11" fill="#555" text-anchor="middle">250K audio</text>
+    <text x="675" y="832" font-size="11" fill="#555" text-anchor="middle">push-pull</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><rect x="617" y="885" width="16" height="26" rx="3"/><rect x="667" y="885" width="16" height="26" rx="3"/><rect x="717" y="885" width="16" height="26" rx="3"/></g>
+    <circle cx="625" cy="900" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="675" cy="900" r="4" fill="#f7f5f0" stroke="#333"/><circle cx="725" cy="900" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="606" y="920" font-size="9.5" fill="#555" text-anchor="end">in</text>
+    <text x="702" y="937" font-size="9.5" fill="#555">wiper</text>
+    <rect x="855" y="735" width="115" height="113" rx="8" fill="#ddd9d0" stroke="#333" stroke-width="2"/>
+    <text x="912" y="752" font-size="10" font-weight="bold" fill="#333" text-anchor="middle">DPDT</text>
+    <text x="912" y="770" font-size="9" fill="#777" text-anchor="middle">DN</text>
+    <text x="912" y="806" font-size="9" fill="#777" text-anchor="middle">COM</text>
+    <text x="912" y="841" font-size="9" fill="#777" text-anchor="middle">UP</text>
+    <g fill="#c9c5bb" stroke="#333" stroke-width="1.5"><circle cx="853" cy="762" r="8"/><circle cx="853" cy="800" r="8"/><circle cx="853" cy="838" r="8"/><circle cx="972" cy="762" r="8"/><circle cx="972" cy="800" r="8"/><circle cx="972" cy="838" r="8"/></g>
+    <g fill="#f7f5f0" stroke="#333"><circle cx="853" cy="762" r="3"/><circle cx="853" cy="800" r="3"/><circle cx="853" cy="838" r="3"/><circle cx="972" cy="762" r="3"/><circle cx="972" cy="800" r="3"/><circle cx="972" cy="838" r="3"/></g>
+    <text x="840" y="752" font-size="9" fill="#999" text-anchor="end">n/c</text>
+    <text x="983" y="752" font-size="9" fill="#999">n/c</text>
+    <circle cx="240" cy="880" r="40" fill="#dcd8cf" stroke="#333" stroke-width="2"/>
+    <circle cx="240" cy="880" r="16" fill="#f7f5f0" stroke="#333" stroke-width="1.5"/>
+    <rect x="270" y="852" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <rect x="270" y="908" width="16" height="20" rx="3" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="284" cy="862" r="3.5" fill="#f7f5f0" stroke="#333"/><circle cx="284" cy="918" r="3.5" fill="#f7f5f0" stroke="#333"/>
+    <text x="240" y="948" font-size="12" font-weight="bold" fill="#1c1c1c" text-anchor="middle">OUTPUT JACK</text>
+    <text x="296" y="848" font-size="9" fill="#555">tip</text>
+    <text x="298" y="938" font-size="9" fill="#555">sleeve</text>
+    <rect x="868" y="542" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="892" cy="548" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="892" cy="548" r="4" fill="#f7f5f0" stroke="#333"/>
+    <rect x="868" y="590" width="16" height="12" rx="2" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/>
+    <circle cx="892" cy="596" r="10" fill="#c9c5bb" stroke="#333" stroke-width="1.5"/><circle cx="892" cy="596" r="4" fill="#f7f5f0" stroke="#333"/>
+    <text x="910" y="628" font-size="10" fill="#555" text-anchor="middle">2× ring lugs screwed to body</text>
+    <text x="910" y="642" font-size="10" fill="#555" text-anchor="middle">(cavity-shielding ground)</text>
+    <g stroke="#444" stroke-width="2.5" fill="none">
+      <path d="M625,908 L625,920 Q625,930 632,936 L640,941"/>
+      <path d="M675,908 L675,920 Q675,930 668,936 L660,941"/>
+      <path d="M725,908 L725,916 Q725,924 733,928 L749,936"/>
+      <path d="M777,940 L793,952 Q800,957 800,963"/>
+      <path d="M800,1007 Q800,1013 792,1013 L713,1013 Q705,1013 705,1005 L705,884 L703,877"/>
+    </g>
+    <circle cx="650" cy="946" r="14" fill="#e8a33d" stroke="#7a5510" stroke-width="1.5"/>
+    <text x="650" y="976" font-size="10" fill="#7a5510" text-anchor="middle" font-weight="bold">.1µF</text>
+    <circle cx="763" cy="940" r="14" fill="#e8a33d" stroke="#7a5510" stroke-width="1.5"/>
+    <text x="748" y="972" font-size="10" fill="#7a5510" text-anchor="middle" font-weight="bold">.022µF</text>
+    <rect x="793" y="963" width="14" height="44" rx="4" fill="#d8c9a3" stroke="#6b5b35" stroke-width="1.5"/>
+    <line x1="793" y1="974" x2="807" y2="974" stroke="#6b5b35" stroke-width="2"/><line x1="793" y1="984" x2="807" y2="984" stroke="#6b5b35" stroke-width="2"/><line x1="793" y1="994" x2="807" y2="994" stroke="#6b5b35" stroke-width="2"/>
+    <text x="786" y="990" font-size="10" fill="#6b5b35" text-anchor="end" font-weight="bold">4.7kΩ</text>
+    <text x="665" y="1072" font-size="10.5" fill="#555" text-anchor="middle" font-style="italic">Greasebucket tone network (unchanged)</text>
+    <circle cx="703" cy="877" r="6" fill="#444"/>
+    <g fill="#444"><circle cx="625" cy="558" r="4.5"/><circle cx="675" cy="558" r="4.5"/><circle cx="725" cy="558" r="4.5"/><circle cx="625" cy="900" r="4.5"/><circle cx="675" cy="900" r="4.5"/><circle cx="725" cy="900" r="4.5"/><circle cx="596" cy="180" r="4.5"/><circle cx="596" cy="213" r="4.5"/><circle cx="596" cy="280" r="4.5"/><circle cx="853" cy="800" r="4.5"/><circle cx="853" cy="838" r="4.5"/><circle cx="972" cy="800" r="4.5"/><circle cx="972" cy="838" r="4.5"/><circle cx="284" cy="862" r="4.5"/><circle cx="284" cy="918" r="4.5"/></g>
+  </g>
+
+  <g data-w="misc">
+    <g stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M731,515 L852,515 Q860,515 860,523 L860,542 Q860,548 866,548"/>
+      <path d="M692,540 L692,740"/>
+      <path d="M725,545 Q727,532 726,523"/>
+      <path d="M292,918 L387,918 Q395,918 395,910 L395,508 Q395,500 403,500 L421,500 A9 9 0 0 1 439,500 L601,500"/>
+    </g>
+    <line x1="892" y1="558" x2="892" y2="586" stroke="#1c1c1c" stroke-width="4"/>
+  </g>
+  <g data-w="rail">
+    <path d="M590,186 C577,193 577,207 590,213" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M590,186 C577,193 577,207 590,213" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M760,253 C773,260 773,274 760,281" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M760,253 C773,260 773,274 760,281" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M604,216 L746,244" stroke="#d8b93c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#444"><circle cx="754" cy="247" r="4.5"/><circle cx="754" cy="280" r="4.5"/><circle cx="754" cy="180" r="4.5"/></g>
+  </g>
+  <g data-w="misc">
+    <g fill="none" stroke-linecap="round">
+      <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M625,568 L625,582 Q625,590 617,590 L586,590 Q578,590 578,598 L578,847 Q578,855 586,855 L610,855 Q620,855 622,865 L625,884" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <g fill="#444"><circle cx="609" cy="500" r="6"/><circle cx="731" cy="515" r="6"/><circle cx="692" cy="540" r="6"/><circle cx="726" cy="521" r="6"/><circle cx="692" cy="740" r="6"/></g>
+  </g>
+  <g data-w="sig">
+    <g fill="none" stroke-linecap="round">
+      <path d="M592,215 L564,215 Q556,215 556,223 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M592,215 L564,215 Q556,215 556,223 L556,506 Q556,514 564,514 L612,514 Q622,516 623,530 L625,545" stroke="#ffffff" stroke-width="4"/>
+      <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#8a8a8a" stroke-width="6.5"/>
+      <path d="M675,568 L675,606 Q675,614 667,614 L587,614 A9 9 0 0 0 569,614 L498,614 Q490,614 490,622 L490,850 Q490,858 482,858 L300,858 L292,862" stroke="#ffffff" stroke-width="4"/>
+    </g>
+    <text x="350" y="602" font-size="10" fill="#555" font-style="italic" text-anchor="middle">to output jack</text>
+  </g>
+
+  <g data-w="n-cable">
+    <path d="M370,208 Q430,225 430,262 L430,1012 Q430,1040 458,1040 L816,1040" stroke="#26262a" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <ellipse cx="818" cy="1040" rx="7" ry="9" fill="#26262a"/>
+    <text x="447" y="690" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 447 690)">neck cable (4-cond + bare)</text>
+  </g>
+
+  <g data-w="n-neck-hot">
+    <path d="M434,345 L536,345 Q544,345 544,337 L544,288 Q544,280 552,280 L588,280" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="434" cy="345" r="5" fill="#444"/>
+    <text x="487" y="338" font-size="10" fill="#555" font-style="italic" text-anchor="middle">neck hot (black)</text>
+  </g>
+
+  <g data-w="n-neck-gb">
+    <path d="M432,442 L600,442" stroke="#2e9e44" stroke-width="4" fill="none"/>
+    <path d="M432,449 L602,449" stroke="#b39b62" stroke-width="3.5" fill="none"/>
+    <circle cx="432" cy="446" r="5" fill="#444"/>
+    <circle cx="606" cy="446" r="6" fill="#444"/>
+    <text x="500" y="432" font-size="10" fill="#555" font-style="italic" text-anchor="middle">neck green+bare</text>
+  </g>
+
+  <g data-w="n-neck-link">
+    <path d="M820,1035 Q832,1031 832,1020 L832,808 Q832,800 840,800 L845,800" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M820,1035 Q832,1031 832,1020 L832,808 Q832,800 840,800 L845,800" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M820,1041 Q838,1037 838,1024 L838,812 Q838,805 844,804" stroke="#cc2b2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="856" y="930" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 856 930)">neck white+red tied (link)</text>
+  </g>
+
+  <g data-w="n-bridge-red">
+    <path d="M1008,205 Q1005,210 1005,218 L1005,318 Q1005,326 997,326 L798,326 Q790,326 790,318 L790,190 Q790,182 782,182 L762,181" stroke="#cc2b2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="890" y="316" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bridge hot (red)</text>
+  </g>
+
+  <g data-w="n-bridge-gb">
+    <path d="M1014,206 Q1022,212 1022,220 L1022,411 Q1022,417 1014,417 L740,420" stroke="#2e9e44" stroke-width="4" fill="none"/>
+    <path d="M1020,209 Q1028,216 1028,224 L1028,417 Q1028,423 1020,423 L740,426" stroke="#b39b62" stroke-width="3.5" fill="none"/>
+    <circle cx="733" cy="423" r="6" fill="#444"/>
+    <text x="950" y="408" font-size="10" fill="#555" font-style="italic" text-anchor="middle">bridge green+bare</text>
+  </g>
+
+  <g data-w="n-bridge-link">
+    <path d="M1026,212 Q1038,220 1038,228 L1038,790 Q1038,798 1030,798 L980,798" stroke="#1c1c1c" stroke-width="4" fill="none"/>
+    <path d="M1032,215 Q1044,224 1044,232 L1044,794 Q1044,802 1036,802 L980,802" stroke="#8a8a8a" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <path d="M1032,215 Q1044,224 1044,232 L1044,794 Q1044,802 1036,802 L980,802" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <text x="1062" y="600" font-size="10" fill="#555" font-style="italic" text-anchor="middle" transform="rotate(-90 1062 600)">bridge black+white tied (link)</text>
+  </g>
+
+  <g data-w="n-splitgnd">
+    <path d="M746,824 Q790,832 836,838 L845,838" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M853,846 Q912,874 972,846" stroke="#1c1c1c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="746" cy="824" r="6" fill="#444"/>
+    <text x="790" y="870" font-size="10" fill="#555" font-style="italic" text-anchor="middle">split ground</text>
+  </g>
+</svg>
+</template>
+
+<script>
+(function(){
+  var W = {white:'#ffffff', black:'#1c1c1c', red:'#cc2b2b', green:'#2e9e44', bare:'#b39b62'};
+  function chips(list){ return list.map(function(c){return {color:W[c], label:c};}); }
+
+  var removeSteps = [
+    {n:'0', title:'Start here — what stays soldered', badge:null,
+     desc:'Everything lit here is untouched: the switch→volume→jack signal path, the volume→tone Greasebucket feed, the casing ground jumpers, jack wires, body ground lugs — and the white + yellow jumpers on the 3-way itself: they tie four throw lugs into the output rail that feeds the volume pot. If a wire isn’t named in a step, leave it.',
+     chips:[], wires:['misc','rail','sig']},
+    {n:'1', title:'Unsolder the bridge hot', badge:null,
+     desc:'Heat the 3-way switch’s BRIDGE lug and slide the red wire out. Wick the lug clean — the new DiMarzio hot lands here later.',
+     chips:chips(['red']), wires:['o-bridge-red']},
+    {n:'2', title:'Unsolder the bridge ground', badge:null,
+     desc:'The bridge’s black wire ends in a blob on the back of the volume pot. Casing joints need more heat: hold the iron flat on the blob and lift the wire as it flows.',
+     chips:chips(['black']), wires:['o-bridge-black']},
+    {n:'3', title:'Pull the bridge single-coil', badge:null,
+     desc:'Both wires free? Unscrew the pickup from the bridge plate and draw its lead back out through the body channel.',
+     chips:chips(['red','black']), wires:['o-bridge-red','o-bridge-black']},
+    {n:'4', title:'Unsolder neck WHITE (full hot)', badge:'DoubleTap',
+     desc:'On the push-pull’s switch: the top-row (DN) lug. This was the humbucker-mode hot in Fender’s scheme.',
+     chips:chips(['white']), wires:['o-neck-white']},
+    {n:'5', title:'Unsolder neck RED (split hot)', badge:'DoubleTap',
+     desc:'Bottom-row (UP) lug, same side. The DoubleTap used a second hot for split mode — your new Duncan has no equivalent.',
+     chips:chips(['red']), wires:['o-neck-red']},
+    {n:'6', title:'Unsolder neck GREEN+BLACK pair', badge:'DoubleTap',
+     desc:'Bottom-row (UP) lug on the other side — two wires share the joint, free them together.',
+     chips:chips(['green','black']), wires:['o-neck-gb']},
+    {n:'7', title:'Unsolder neck BARE, pull the pickup', badge:null,
+     desc:'The shield ends on the volume casing. Once it’s free, unscrew the humbucker from the pickguard and withdraw the whole cable.',
+     chips:chips(['bare']), wires:['o-neck-bare','o-cable']},
+    {n:'8', title:'Strip two orphaned harness wires', badge:'important',
+     desc:'With the DoubleTap gone these serve no purpose: the white push-pull→switch feed, and the black volume-casing→push-pull ground. Desolder both ends of each and discard — the new wiring replaces them differently.',
+     chips:chips(['white','black']), wires:['o-feed','o-gndfeed']}
+  ];
+
+  var installSteps = [
+    {n:'1', title:'Mount pickups, route the leads', badge:null,
+     desc:'Screw the ’59 to the pickguard, the Super Distortion T to the bridge plate. Run the Duncan cable down the channel the Fender cable used; bridge wires go through the plate hole.',
+     chips:[], wires:['n-cable']},
+    {n:'2', title:'Neck ground: GREEN + BARE → volume casing', badge:'Duncan code',
+     desc:'Twist green and bare together, tin them, and solder to the casing where the old shield sat.',
+     chips:chips(['green','bare']), wires:['n-neck-gb']},
+    {n:'3', title:'Neck hot: BLACK → 3-way NECK lug', badge:'Duncan code',
+     desc:'Straight to the switch. This is the big routing change — the old Fender hot passed through the push-pull; the Duncan’s does not.',
+     chips:chips(['black']), wires:['n-neck-hot']},
+    {n:'4', title:'Neck link: WHITE + RED → push-pull COM lug', badge:'Duncan code',
+     desc:'Solder white and red to each other, then to the middle-row lug (left side as drawn). Pulling the knob grounds this pair to split the ’59.',
+     chips:chips(['white','red']), wires:['n-neck-link']},
+    {n:'5', title:'Bridge ground: GREEN + BARE → volume casing', badge:'DiMarzio code',
+     desc:'Same treatment as the neck’s ground pair, its own blob on the casing.',
+     chips:chips(['green','bare']), wires:['n-bridge-gb']},
+    {n:'6', title:'Bridge hot: RED → 3-way BRIDGE lug', badge:'DiMarzio code',
+     desc:'Into the lug you cleaned in Remove step 1. DiMarzio’s hot is red — the opposite of Duncan’s code, so double-check before you melt anything.',
+     chips:chips(['red']), wires:['n-bridge-red']},
+    {n:'7', title:'Bridge link: BLACK + WHITE → push-pull COM lug', badge:'DiMarzio code',
+     desc:'Tie black and white together and solder to the second middle-row lug. Now one pull splits both humbuckers. (Prefer the bridge always full? Tape this pair off instead.)',
+     chips:chips(['black','white']), wires:['n-bridge-link']},
+    {n:'8', title:'New split ground + UP-row jumper', badge:'new wire',
+     desc:'Short black wire from the tone-pot casing to one bottom-row (UP) lug, then a jumper across both UP lugs. The top (DN) row stays empty. Knob down = full humbuckers; up = both split.',
+     chips:chips(['black']), wires:['n-splitgnd']}
+  ];
+
+  var slotOld = document.getElementById('slot-old');
+  var slotNew = document.getElementById('slot-new');
+  slotOld.appendChild(document.getElementById('tpl-old').content.cloneNode(true));
+  slotNew.appendChild(document.getElementById('tpl-new').content.cloneNode(true));
+  var svgOld = document.getElementById('svg-old');
+  var svgNew = document.getElementById('svg-new');
+
+  var LS = 'teleRewireChecks-v1';
+  var checks = {};
+  try { checks = JSON.parse(localStorage.getItem(LS) || '{}'); } catch(e){ checks = {}; }
+  var total = removeSteps.length + installSteps.length;
+
+  function saveChecks(){ try{ localStorage.setItem(LS, JSON.stringify(checks)); }catch(e){} }
+  function updateProgress(){
+    var done = Object.keys(checks).filter(function(k){return checks[k];}).length;
+    document.getElementById('progText').textContent = done + ' / ' + total + ' done';
+    document.getElementById('progBar').style.width = (100*done/total) + '%';
+  }
+
+  function setHl(svg, wires){
+    svg.classList.add('focused');
+    svg.querySelectorAll('[data-w]').forEach(function(g){ g.classList.remove('hl'); });
+    wires.forEach(function(w){
+      svg.querySelectorAll('[data-w="' + w + '"]').forEach(function(g){ g.classList.add('hl'); });
+    });
+  }
+
+  function buildList(steps, listEl, keyPrefix, svg){
+    steps.forEach(function(s, i){
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.className = 'step'; b.type = 'button';
+      var key = keyPrefix + i;
+      var chipsHtml = s.chips.map(function(c){
+        return '<span class="chip"><i style="background:' + c.color + '"></i>' + c.label + '</span>';
+      }).join('');
+      b.innerHTML =
+        '<span class="stepnum">' + s.n + '</span>' +
+        '<span><h3>' + s.title + (s.badge ? '<span class="badge">' + s.badge + '</span>' : '') + '</h3>' +
+        '<p>' + s.desc + '</p>' + (chipsHtml ? '<span class="chips">' + chipsHtml + '</span>' : '') + '</span>' +
+        '<span class="check" role="checkbox" aria-checked="false" aria-label="mark step done" tabindex="0">✓</span>';
+      var checkEl = b.querySelector('.check');
+      function applyCheck(){
+        var on = !!checks[key];
+        checkEl.classList.toggle('done', on);
+        checkEl.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.classList.toggle('checked', on);
+      }
+      function toggleCheck(ev){ ev.stopPropagation(); checks[key] = !checks[key]; applyCheck(); saveChecks(); updateProgress(); }
+      checkEl.addEventListener('click', toggleCheck);
+      checkEl.addEventListener('keydown', function(ev){ if(ev.key===' '||ev.key==='Enter'){ ev.preventDefault(); toggleCheck(ev);} });
+      b.addEventListener('click', function(){
+        listEl.querySelectorAll('.step').forEach(function(x){ x.classList.remove('active'); });
+        b.classList.add('active');
+        setHl(svg, s.wires);
+      });
+      applyCheck();
+      li.appendChild(b);
+      listEl.appendChild(li);
+    });
+  }
+
+  buildList(removeSteps, document.getElementById('list-remove'), 'r', svgOld);
+  buildList(installSteps, document.getElementById('list-install'), 'i', svgNew);
+  updateProgress();
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    checks = {}; saveChecks(); updateProgress();
+    document.querySelectorAll('.check').forEach(function(c){ c.classList.remove('done'); c.setAttribute('aria-checked','false'); });
+    document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('checked'); });
+  });
+
+  var tabs = {remove:document.getElementById('tab-remove'), install:document.getElementById('tab-install'), compare:document.getElementById('tab-compare')};
+  var panels = {remove:document.getElementById('panel-remove'), install:document.getElementById('panel-install'), compare:document.getElementById('panel-compare')};
+  function clearFocus(svg){ svg.classList.remove('focused'); svg.querySelectorAll('[data-w]').forEach(function(g){g.classList.remove('hl');}); }
+
+  var POSDATA = [
+    {old:['o-bridge-red','rail','sig'], nw:['n-bridge-red','rail','sig'],
+     oldCap:'Bridge single-coil alone. Its red hot rides the right-hand pole onto the jumpered output rail, then volume → jack. The push-pull does nothing in this position — it only touches the neck pickup.',
+     newCap:'Super Distortion T alone, through the same lug and rail. The knob now matters here: down = full humbucker; pulled up = its black+white link grounds and the bridge runs as a single-coil.'},
+    {old:['o-bridge-red','o-cable','o-neck-white','o-neck-red','o-feed','rail','sig'], nw:['n-bridge-red','n-neck-hot','n-cable','rail','sig'],
+     oldCap:'Both pickups in parallel — the middle détente is where the two poles overlap on the rail. Bridge is always full; the neck arrives through the push-pull as WHITE (full humbucker, knob down) or RED (tapped single-coil, knob up).',
+     newCap:'Both humbuckers in parallel. Knob down = two full humbuckers; pulled up = both split at once. Cross-brand split coils may not hum-cancel — if this position gets noisy when split, reverse one link pair.'},
+    {old:['o-cable','o-neck-white','o-neck-red','o-feed','rail','sig'], nw:['n-neck-hot','n-cable','rail','sig'],
+     oldCap:'DoubleTap alone. Knob down = full humbucker on the WHITE hot; pulled up = the RED tap becomes the hot with GREEN+BLACK grounded — Fender’s no-volume-drop split.',
+     newCap:'’59 alone. Its BLACK hot runs straight to this lug, never through the push-pull. Knob down = full humbucker; pulled up = the WHITE+RED link grounds → single-coil.'}
+  ];
+  var posBtns = Array.prototype.slice.call(document.querySelectorAll('.posbtn'));
+  var activePos = -1;
+  function clearPos(){
+    activePos = -1;
+    posBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    document.getElementById('posCaps').classList.add('hidden');
+    clearFocus(svgOld); clearFocus(svgNew);
+  }
+  posBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.dataset.pos, 10);
+      if (activePos === i){ clearPos(); return; }
+      activePos = i;
+      posBtns.forEach(function(b, j){ b.setAttribute('aria-pressed', j===i ? 'true' : 'false'); });
+      var d = POSDATA[i];
+      setHl(svgOld, d.old); setHl(svgNew, d.nw);
+      document.getElementById('posOld').textContent = d.oldCap;
+      document.getElementById('posNew').textContent = d.newCap;
+      document.getElementById('posCaps').classList.remove('hidden');
+    });
+  });
+
+  function show(name){
+    Object.keys(tabs).forEach(function(k){
+      tabs[k].setAttribute('aria-selected', k===name ? 'true' : 'false');
+      panels[k].classList.toggle('hidden', k!==name);
+    });
+    clearPos();
+    document.querySelectorAll('.step').forEach(function(x){ x.classList.remove('active'); });
+    if (name === 'compare'){
+      document.getElementById('cslot-old').appendChild(svgOld);
+      document.getElementById('cslot-new').appendChild(svgNew);
+    } else {
+      slotOld.appendChild(svgOld);
+      slotNew.appendChild(svgNew);
+    }
+  }
+  tabs.remove.addEventListener('click', function(){ show('remove'); });
+  tabs.install.addEventListener('click', function(){ show('install'); });
+  tabs.compare.addEventListener('click', function(){ show('compare'); });
+
+  document.querySelectorAll('[data-zoom]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var scroller = btn.closest('.diagram-card').querySelector('.scroller');
+      var on = !scroller.classList.contains('zoomed');
+      scroller.classList.toggle('zoomed', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+})();
+</script>
